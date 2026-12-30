@@ -1,0 +1,129 @@
+{
+  "region": "ap-south-1",
+  "region_name": "Asia Pacific (Mumbai)",
+  "currency": "USD",
+  "hours_per_month": 730,
+  "fetched_at": "2026-12-29T21:15:14+00:00",
+  "source": "AWS Price List Bulk API (public, no credentials required)",
+  "items": {
+    "alb_hour": {
+      "usd": 0.0239,
+      "unit": "hour",
+      "aws_description": "$0.0239 per Application LoadBalancer-hour (or partial hour)",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/ap-south-1/index.json"
+    },
+    "alb_lcu_hour": {
+      "usd": 0.008,
+      "unit": "LCU-hour",
+      "aws_description": "$0.008 per used Application load balancer capacity unit-hour (or partial hour)",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/ap-south-1/index.json"
+    },
+    "cloudfront_gb_out": {
+      "usd": 0.109,
+      "unit": "GB",
+      "aws_description": "$0.109 per GB - first 10 TB / month data transfer out (India)",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudFront/current/index.json",
+      "note": "first pricing tier, India edge locations"
+    },
+    "cloudfront_https_request": {
+      "usd": 1.2e-06,
+      "unit": "request",
+      "aws_description": "$0.0120 per 10,000 HTTPS Requests (India)",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudFront/current/index.json",
+      "note": "first pricing tier, India edge locations"
+    },
+    "fargate_arm_gb_hour": {
+      "usd": 0.00261,
+      "unit": "GB-hour",
+      "aws_description": "AWS Fargate - ARM - Memory - Asia Pacific (Mumbai)",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/ap-south-1/index.json"
+    },
+    "fargate_arm_vcpu_hour": {
+      "usd": 0.02383,
+      "unit": "vCPU-hour",
+      "aws_description": "AWS Fargate - ARM - vCPU - Asia Pacific (Mumbai)",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/ap-south-1/index.json",
+      "note": "Graviton/arm64 - the default; ~44% cheaper than x86"
+    },
+    "fargate_x86_gb_hour": {
+      "usd": 0.004655,
+      "unit": "GB-hour",
+      "aws_description": "AWS Fargate - Memory  - Asia Pacific (Mumbai)",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/ap-south-1/index.json"
+    },
+    "fargate_x86_vcpu_hour": {
+      "usd": 0.04256,
+      "unit": "vCPU-hour",
+      "aws_description": "AWS Fargate - vCPU  - Asia Pacific (Mumbai)",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/ap-south-1/index.json",
+      "note": "x86_64 - only when an image has no arm64 build"
+    },
+    "nat_gateway_gb": {
+      "usd": 0.056,
+      "unit": "GB",
+      "aws_description": "Charge for per GB data processed by NAT Gateways",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-south-1/index.json"
+    },
+    "nat_gateway_hour": {
+      "usd": 0.056,
+      "unit": "hour",
+      "aws_description": "$0.056 per NAT Gateway Hour",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-south-1/index.json",
+      "note": "$40.88/mo standing charge - the single largest fixed cost in a default VPC design"
+    },
+    "rds_pg_storage_gp3_multiaz_gb_month": {
+      "usd": 0.262,
+      "unit": "GB-month",
+      "aws_description": "$0.262 per GB-month of provisioned GP3 storage for Multi-AZ deployments running PostgreSQL",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-south-1/index.json"
+    },
+    "rds_pg_storage_gp3_singleaz_gb_month": {
+      "usd": 0.131,
+      "unit": "GB-month",
+      "aws_description": "$0.131 per GB-month of provisioned GP3 storage running PostgreSQL",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-south-1/index.json"
+    },
+    "rds_pg_t4g_medium_multiaz_hour": {
+      "usd": 0.167,
+      "unit": "hour",
+      "aws_description": "$ 0.167 per RDS db.t4g.medium Multi-AZ instance hour (or partial hour) running PostgreSQL",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-south-1/index.json"
+    },
+    "rds_pg_t4g_medium_singleaz_hour": {
+      "usd": 0.084,
+      "unit": "hour",
+      "aws_description": "$ 0.084 per RDS db.t4g.medium Single-AZ unused capacity reservation hour (or partial hour) for PostgreSQL",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-south-1/index.json"
+    },
+    "rds_pg_t4g_micro_multiaz_hour": {
+      "usd": 0.042,
+      "unit": "hour",
+      "aws_description": "$ 0.042 per RDS db.t4g.micro Multi-AZ instance hour (or partial hour) running PostgreSQL",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-south-1/index.json"
+    },
+    "rds_pg_t4g_micro_singleaz_hour": {
+      "usd": 0.021,
+      "unit": "hour",
+      "aws_description": "$ 0.021 per RDS db.t4g.micro Single-AZ instance hour (or partial hour) running PostgreSQL",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-south-1/index.json"
+    },
+    "rds_pg_t4g_small_multiaz_hour": {
+      "usd": 0.084,
+      "unit": "hour",
+      "aws_description": "$ 0.084 per RDS db.t4g.small Multi-AZ instance hour (or partial hour) running PostgreSQL",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-south-1/index.json"
+    },
+    "rds_pg_t4g_small_singleaz_hour": {
+      "usd": 0.042,
+      "unit": "hour",
+      "aws_description": "$ 0.042 per RDS db.t4g.small Single-AZ instance hour (or partial hour) running PostgreSQL",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-south-1/index.json"
+    },
+    "s3_standard_gb_month": {
+      "usd": 0.025,
+      "unit": "GB-month",
+      "aws_description": "$0.025 per GB-Mo of Storage in Annotations",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-south-1/index.json"
+    }
+  }
+}
