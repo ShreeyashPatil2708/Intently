@@ -29,8 +29,104 @@ repo URL + cap  →  scan  →  intent  →  plan under cap  →  cost  →  ter
                                                                   (stops before apply)
 ```
 
-`terraform apply`, the cross-account IAM role and live AWS deployment are
-deliberately not here yet.
+Working today: the scanner, intent classification, the budget-fit planner, the
+cost engine and the CLI. Terraform file generation and the web UI are not built
+yet. `terraform apply`, the cross-account IAM role and live AWS deployment are
+deliberately left for later -- they need live AWS iteration, not prep time.
+
+## See it work
+
+No AWS account, no API key, no credentials:
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m intently sample-apps/shop --cap 40 --no-llm
+```
+
+A payments app with a tight budget. Note what gets traded away, what does not,
+and that every claim cites a line of source:
+
+```
+2. INTENT
+==============================================================================
+  purpose     ecommerce  (93% confidence)
+  criticality critical (3 of 3)
+  shape       web_postgres
+  regulated   pci-dss
+  decided by  rules
+
+  evidence:
+    route       /checkout              -> ecommerce  (app/main.py:30)
+    route       /cart                  -> ecommerce  (app/main.py:20)
+    route       /orders                -> ecommerce  (app/main.py:44)
+    route       /refunds               -> ecommerce  (app/main.py:54)
+    dependency  razorpay               -> ecommerce  (requirements.txt:6)
+    route       /products              -> ecommerce  (app/main.py:15)
+
+3. DESIGN
+==============================================================================
+  rejected    reliable  $  185.38/mo   $185.38/mo at full scale exceeds the $40 cap by $145.38
+  rejected    balanced  $   74.13/mo   $74.13/mo at full scale exceeds the $40 cap by $34.13
+  CHOSEN      lean      $   23.25/mo at full scale
+
+  modules     ecs-fargate, network, rds-postgres
+
+  resource      component                                   idle   at peak
+  ------------------------------------------------------------------------
+  ecs-fargate   arm vCPU-hours (0.25 vCPU x 1-1 ta...       4.35      4.35
+                arm GB-hours (0.5 GB x 1-1 tasks)           0.95      0.95
+  rds-postgres  db.t4g.micro Single-AZ instance-hours      15.33     15.33
+                gp3 storage (20 GB)                         2.62      2.62
+  ------------------------------------------------------------------------
+  TOTAL /month                                             23.25     23.25
+  budget cap                                                         40.00
+  headroom                                                           16.75
+
+  * scales with load; the budget is judged against the peak column.
+
+4. WHY
+==============================================================================
+  [intent]    Classified as ecommerce with 93% confidence, so criticality is
+              critical (3 of 3). That sets the most careful design worth
+              considering at 'reliable'.
+                cited: app/main.py:20
+                cited: app/main.py:30
+                cited: app/main.py:44
+  [intent]    Treated as a regulated workload (pci-dss), so data-safety
+              settings are fixed regardless of budget.
+  [budget]    A single task with a public IP and no load balancer. The address
+              changes when the task restarts and there is no TLS termination
+              in front of it.
+  [intent]    Backup retention raised from 1 to 7 days despite the budget:
+              ecommerce data is not something a tight cap should be allowed to
+              risk, and backup storage up to the size of the database is free.
+  [intent]    Deletion protection enabled on the database; it costs nothing
+              and prevents an accidental `terraform destroy` from taking the
+              data with it.
+  [budget]    The 'reliable' design would cost $185.38/mo at full scale, over
+              the $40 cap, so 'lean' was chosen at $23.25/mo. (saves
+              $162.13/mo)
+```
+
+### The same app, different budgets
+
+| repo | cap | design chosen | cost |
+|---|---|---|---|
+| `shop` | $10 | — | refuses, needs $23.25/mo |
+| `shop` | $40 | `lean` | $23.25/mo at peak |
+| `shop` | $80 | `balanced` | $74.13/mo at peak |
+| `shop` | $200 | `reliable` | $185.38/mo at peak |
+| `blog` | $10 | `lean` | $1.24/mo at peak |
+| `blog` | $200 | `lean` | $1.24/mo at peak |
+
+The shop drops from Multi-AZ to a single task as the budget tightens, and is
+refused outright at $10. The blog costs $1.24 whether the cap is $10 or $200 --
+a static site has nothing worth spending more on, and spending a cap is not the
+same as needing to.
+
+Add `--json` for the full machine-readable plan. Exit codes: `0` a plan fits,
+`3` nothing fits the cap, `1` the repo could not be read, `2` bad usage.
 
 ## Requirements
 
@@ -91,6 +187,7 @@ Two of these decide almost everything:
 
 ```
 intently/
+  cli.py           `python -m intently <repo> --cap <usd>`
   contracts.py     Pydantic models - the seams between agents, defined first
   prices.py        loads the committed price table
   agents/          scanner, intent, planner, cost, generator
