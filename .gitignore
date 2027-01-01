@@ -11,3 +11,4 @@ dist/
 *.tfstate
 *.tfstate.*
 .pytest_cache/
+*.pptx
